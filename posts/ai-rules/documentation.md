@@ -25,11 +25,11 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 **Rules for agents**
 
 1. Name it `<ISSUE-ID>-<slug>` for a tracker issue, otherwise `YYYY-MM-DD-<slug>`, with a lowercase kebab-case slug. Check that no folder for that issue exists yet.
-2. Files, each only when needed, started from `templates/`: `draft.md` (before work, one screen), `breakdown.md` (big tasks: subtasks A, B, C split per R1, each with scope, "done when", dependencies), `plan.md` (before code), `doc.md` (during and after work, D4).
-3. A big task gets one subfolder per subtask with its own `plan.md` and `doc.md`. The parent `doc.md` is an index table plus the final state (what was merged and deployed).
+2. The folder holds one file, `doc.md`, started from the template in `templates/`. It is the task's whole record and its progress file (R2). Fill it in from top to bottom as the work moves: problem, requirements, possible solutions, chosen solution, subtasks, lessons learned. A `current step` line at the top says where the work stands.
+3. A big task splits the chosen solution into subtasks A, B, C (per R1) inside the same `doc.md`. Each subtask has its own problem, requirements, plan, implementation, QA and commits sections. Never split a task into `draft.md`, `breakdown.md`, `plan.md` or subtask subfolders; instead add the section to `doc.md`.
 4. When the task ships: finish `doc.md`, update the living pages (D5), move the folder to done, update the index, close the issue.
 
-**Red flags:** one task in both open and done; two folders for one issue; a shipped task still under open; a task file that matches no template.
+**Red flags:** one task in both open and done; two folders for one issue; a shipped task still under open; a second file next to `doc.md`; a `doc.md` that skips the template.
 
 ## D3. Every document stands alone
 
@@ -37,20 +37,20 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 
 **Rules for agents**
 
-1. Copy the exact requirements (title, description, acceptance criteria, key comments) from the tracker once, into the task's first document. Later documents link to that copy instead of repeating it. Still link to the issue.
-2. Start every document with a title (`<ISSUE-ID> — <title>`), and links to its parent task, its plan and the issue.
+1. Copy the exact requirements (title, description, acceptance criteria, key comments) from the tracker once, into the requirements section of `doc.md`. Later sections link to that copy instead of repeating it. Still link to the issue.
+2. Start `doc.md` with a title (`<ISSUE-ID> — <title>`) and a link to the issue.
 
-**Red flags:** "see the ticket" as the only explanation; requirements pasted into several files that now disagree.
+**Red flags:** "see the ticket" as the only explanation; requirements pasted into several places that now disagree.
 
-## D4. doc.md is a runbook of the final version
+## D4. doc.md ends as a runbook of the final version
 
-**Rule.** `doc.md` records what was actually done, so another person can reproduce, operate or undo it. It shows only the final, working version; git keeps the history.
+**Rule.** `doc.md` records what was planned and what was actually done, so another person can resume, reproduce, operate or undo it. Its implementation sections show only the final, working version; git keeps the history.
 
 **Rules for agents**
 
-1. Past tense, with the exact commands, configs, paths, versions, branches and commit hashes. Leave out facts anyone can look up.
+1. Write implementation and QA in past tense, with the exact commands, configs, paths, versions, branches and commit hashes. Leave out facts anyone can look up.
 2. For a service, deploy or server change, include how to start, stop, update, verify and troubleshoot it.
-3. Record where the work differed from the plan and why. Don't narrate failed attempts; delete replaced approaches, and leave a one-line pointer in any doc that still describes the old one.
+3. Record where the work differed from its plan section and why. Don't narrate failed attempts; delete replaced approaches, and leave a one-line pointer in any doc that still describes the old one.
 4. End with the result: how it was verified, and its known limits (R2.7). Update it after each step, not only at the end (R2.3).
 
 **Red flags:** "configured the server" with no command; "first we tried X"; future tense in a finished doc.
@@ -83,15 +83,15 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 
 ## D7. Problem first, short and scannable
 
-**Rule.** Readers scan before they read. Plans, drafts and issues open with the problem; records and answers open with a summary. Structure carries the rest.
+**Rule.** Readers scan before they read. `doc.md` and each of its subtasks open with the problem; living pages and answers open with a summary. Structure carries the rest.
 
 **Rules for agents**
 
-1. Right after the title of a plan, draft or issue, state the problem in plain language: what happens today, who it affects, what is missing. Requirements and steps come after.
+1. Right after the title of `doc.md` and of each subtask, state the problem in plain language: what happens today, who it affects, what is missing. Requirements, solutions and steps come after.
 2. Use tables for structured facts, numbered steps for procedures, and copy-ready code blocks for every command.
-3. Keep drafts and progress notes to about one screen. Use plain words (R4), and define each domain term once in the glossary.
+3. Keep each problem and requirements section to about one screen. Use plain words (R4), and define each domain term once in the glossary.
 
-**Red flags:** a plan that opens with steps; a wall of prose where a table fits; a command inside a sentence.
+**Red flags:** a task or subtask that opens with steps; a wall of prose where a table fits; a command inside a sentence.
 
 ## D8. Decisions and incidents keep their reasons
 

@@ -33,7 +33,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Rules for agents**
 
-1. Before starting a task, create one progress file for it in the project (for example `PROGRESS.md`). One file per task, not many.
+1. Before starting a task, create one progress file for it in the project. With a docs home, it is the task's `doc.md` ([documentation](https://arashnm80.com/ai-rules/documentation) D2); otherwise `PROGRESS.md`. One file per task, not many.
 2. It holds: the task as I gave it, a checklist (done, in progress, next), the files checked or changed, key decisions and why, open problems, and the next step.
 3. Update it after every completed step, not at the end. Write it so a fresh agent with no chat history can continue.
 4. Keep it right-sized: enough for a successor to resume, nothing more. No repetition, no play-by-play, no pasted code or logs (point to the file). Aim for one screen; fold finished items into one line each.
