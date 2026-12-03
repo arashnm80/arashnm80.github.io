@@ -2,7 +2,7 @@
 
 ## How to use this document
 
-These rules say how AI agents write and organize technical documentation in any project. They extend the general [development rules](https://arashnm80.com/ai-rules/development) (R1 to R6), mainly R2 (document as you go), R4 (human readability) and R5 (long-term maintainability). When the two conflict, the general rules win. A project may add its own rules on top (for example, which tracker and docs site it uses); it may not lower these.
+These rules say how AI agents write and organize technical documentation in any project. They extend the general [development rules](https://arashnm80.com/ai-rules/development) (R1 to R7), mainly R3 (document as you go), R5 (human readability) and R6 (long-term maintainability). When the two conflict, the general rules win. A project may add its own rules on top (for example, which tracker and docs site it uses); it may not lower these.
 
 Two words used below: the **docs home** is the one place documentation lives (a docs repository or a `docs/` folder), and the **tracker** is the issue tracker (Linear, Jira, GitHub Issues). Cite rules as D1, D2 and so on.
 
@@ -25,8 +25,8 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 **Rules for agents**
 
 1. Name it `<ISSUE-ID>-<slug>` for a tracker issue, otherwise `YYYY-MM-DD-<slug>`, with a lowercase kebab-case slug. Check that no folder for that issue exists yet.
-2. The folder holds one file, `doc.md`, started from the template in `templates/`. It is the task's whole record and its progress file (R2). Fill it in from top to bottom as the work moves: problem, requirements, possible solutions, chosen solution, subtasks, lessons learned. A `current step` line at the top says where the work stands.
-3. A big task splits the chosen solution into subtasks A, B, C (per R1) inside the same `doc.md`. Each subtask has its own problem, requirements, plan, implementation, QA and commits sections. Never split a task into `draft.md`, `breakdown.md`, `plan.md` or subtask subfolders; instead add the section to `doc.md`.
+2. The folder holds one file, `doc.md`, started from the template in `templates/`. It is the task's whole record and its progress file (R3). Fill it in from top to bottom as the work moves: problem, requirements, possible solutions, chosen solution, subtasks, lessons learned. A `current step` line at the top says where the work stands.
+3. A big task splits the chosen solution into subtasks A, B, C (per R2) inside the same `doc.md`. Each subtask has its own problem, requirements, plan, implementation, QA and commits sections. Never split a task into `draft.md`, `breakdown.md`, `plan.md` or subtask subfolders; instead add the section to `doc.md`.
 4. When the task ships: finish `doc.md`, update the living pages (D5), move the folder to done, update the index, close the issue.
 
 **Red flags:** one task in both open and done; two folders for one issue; a shipped task still under open; a second file next to `doc.md`; a `doc.md` that skips the template.
@@ -51,7 +51,7 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 1. Write implementation and QA in past tense, with the exact commands, configs, paths, versions, branches and commit hashes. Leave out facts anyone can look up.
 2. For a service, deploy or server change, include how to start, stop, update, verify and troubleshoot it.
 3. Record where the work differed from its plan section and why. Don't narrate failed attempts; delete replaced approaches, and leave a one-line pointer in any doc that still describes the old one.
-4. End with the result: how it was verified, and its known limits (R2.7). Update it after each step, not only at the end (R2.3).
+4. End with the result: how it was verified, and its known limits (R3.7). Update it after each step, not only at the end (R3.3).
 
 **Red flags:** "configured the server" with no command; "first we tried X"; future tense in a finished doc.
 
@@ -89,7 +89,7 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 
 1. Right after the title of `doc.md` and of each subtask, state the problem in plain language: what happens today, who it affects, what is missing. Requirements, solutions and steps come after.
 2. Use tables for structured facts, numbered steps for procedures, and copy-ready code blocks for every command.
-3. Keep each problem and requirements section to about one screen. Use plain words (R4), and define each domain term once in the glossary.
+3. Keep each problem and requirements section to about one screen. Use plain words (R5), and define each domain term once in the glossary.
 
 **Red flags:** a task or subtask that opens with steps; a wall of prose where a table fits; a command inside a sentence.
 

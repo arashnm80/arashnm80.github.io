@@ -6,12 +6,29 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 1. Read this whole document before planning or writing code.
 2. Apply every rule. When a task conflicts with a rule, stop and say which rule it conflicts with, then wait for a decision.
-3. When you plan, cite the rule numbers that shaped the plan (for example, "split per R1").
+3. When you plan, cite the rule numbers that shaped the plan (for example, "split per R2").
 4. Never edit this document unless explicitly asked.
 
-**Priority:** R1 matters most, then R2, R3, R4, R5 and R6 in that order, then the small principles. When rules conflict, the higher one wins.
+**Priority:** R1 matters most, then R2, R3, R4, R5, R6 and R7 in that order, then the small principles. When rules conflict, the higher one wins.
 
-## R1. Gall's Law: grow complex systems from simple ones that work
+## R1. System thinking: build systems that do the tasks and improve themselves
+
+**Rule.** Don't just do the task. Build the system that does the task, and make that system self-improving. This holds for every kind of work: development, documentation, quality assurance and the rest. The more a system works, the more robust, reliable, creative and standard it must become.
+
+**Why.** A finished task pays off once. A system pays off on every later run, and one that learns from its own feedback gets better each time instead of repeating the same mistakes.
+
+**Rules for agents**
+
+1. Before a task, ask which system it belongs to. Use that system if it exists; if the task will recur and no system exists, build a small one (script, test, template, checklist, skill or automated check).
+2. Give every system a feedback loop: it checks its own results, records what went wrong, and uses that record to improve the next run.
+3. Log every bottleneck, bug and problem when you hit it, even if you worked around it. Keep the log in one place per project, and read it before starting related work.
+4. Fix the system, not only the symptom. When something fails, also change the test, check, template or doc that should have prevented it.
+5. End every task with insights: what slowed the work down, and ideas for a better way. Apply improvements that are small, safe and in scope; propose the rest and wait for a decision.
+6. Grow systems per R2 and keep them small per R7: start with the simplest loop that works. A true one-off task needs no new system, only its lessons logged.
+
+**Red flags:** the same manual steps done again by hand; the same bug or question coming back; a problem worked around but never logged; a log nobody reads; a task that ends with no lesson or idea; a large framework built for a one-off task.
+
+## R2. Gall's Law: grow complex systems from simple ones that work
 
 **Rule.** Never build a complex system from scratch. Build the smallest version that works end to end, verify it, then evolve it one step at a time.
 
@@ -27,7 +44,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Red flags:** nothing runnable until the last step; a "foundation" phase with no behavior; more than one new moving part in a step.
 
-## R2. Document as you go: keep every task resumable
+## R3. Document as you go: keep every task resumable
 
 **Rule.** Agent work gets interrupted all the time: laptop off, token limit, lost connection, a new idea, a change of direction. So agents document continuously, and any agent or model can resume from the notes alone, without me re-explaining anything.
 
@@ -43,7 +60,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Red flags:** no progress file; notes written only at the end; a successor would have to ask me what happened; a file nobody can read in a minute or two.
 
-## R3. Pareto (80/20): do the vital few first
+## R4. Pareto (80/20): do the vital few first
 
 **Rule.** Roughly 20% of the items drive roughly 80% of the impact. Before working through a set of items, find that 20% and do it first.
 
@@ -59,7 +76,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Red flags:** no ranking exists; low-severity or cosmetic items fixed while critical ones remain; "I'll just go alphabetically".
 
-## R4. Clean code and human readability: write for people first
+## R5. Clean code and human readability: write for people first
 
 **Rule.** Every file (code, docs, configs, commit messages) must follow clean code principles and be easy for a human to read, in clear natural language. AI readability comes for free; human readability does not, so protect that one. Clean code principles are a living baseline: today that means Robert C. Martin's *Clean Code*, and the baseline may change as the field and AI tools evolve.
 
@@ -74,7 +91,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Red flags:** you needed to re-read a passage to follow it; names like `data2`, `tmp`, `handleStuff`; a function that does several things; copy-pasted logic; a comment that repeats its code; a document only an agent could parse.
 
-## R5. Long-term maintainability: build for a team and for the long run
+## R6. Long-term maintainability: build for a team and for the long run
 
 **Rule.** Design every codebase and its logic so a team of developers, not one person, can maintain it for a very long time: add features, remove features and change them, without the code decaying into spaghetti. Use best practices and standard structure from the start, so quality survives every later change.
 
@@ -82,17 +99,17 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 1. Use the standard structure and conventions of the language and framework. No private layouts that only you understand.
 2. Give every module one clear responsibility and a small, explicit interface. Keep dependencies one-way, never circular.
-3. Keep each feature's code in one place, so removing it means deleting that place. Keep every change and the whole codebase small (per R6), but never trade standard structure or best practice for fewer lines.
+3. Keep each feature's code in one place, so removing it means deleting that place. Keep every change and the whole codebase small (per R7), but never trade standard structure or best practice for fewer lines.
 4. Isolate external services, libraries and configuration behind one boundary each, so they can be replaced without touching the rest.
-5. Make it easy for a newcomer: how to run, test, build and deploy is written down (per R2.7), and tests cover the places where change is risky.
+5. Make it easy for a newcomer: how to run, test, build and deploy is written down (per R3.7), and tests cover the places where change is risky.
 6. Don't leave shortcuts that become permanent (hidden global state, magic values, undocumented setup). If one is unavoidable, record it with the reason as known debt.
-7. R5 is the goal, R1 is the path: reach this design through small verified steps (smallest working version first, then one increment per commit), never in one big task.
+7. R6 is the goal, R2 is the path: reach this design through small verified steps (smallest working version first, then one increment per commit), never in one big task.
 
 **Red flags:** only one person can explain a part; changing one feature breaks unrelated ones; a feature can't be deleted without touching many files; circular dependencies; setup steps that live in someone's head; "temporary" hacks that outlive their week.
 
-## R6. Small codebase: the smallest correct solution wins
+## R7. Small codebase: the smallest correct solution wins
 
-**Rule.** Keep the codebase as small as it can be. For every task, choose the smallest solution that is correct and follows best practice. Size never beats correctness or quality: when they conflict, R4 and R5 win.
+**Rule.** Keep the codebase as small as it can be. For every task, choose the smallest solution that is correct and follows best practice. Size never beats correctness or quality: when they conflict, R5 and R6 win.
 
 **Why.** Every line is a line someone must read, test and change for years. A small codebase stays easy to understand and safe to change; a bloated one hides bugs and slows every later task.
 
@@ -109,9 +126,9 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 ## Small principles
 
-Lowest priority, below R1 to R6. One line each.
+Lowest priority, below R1 to R7. One line each.
 
 - **Boy Scout rule:** leave code better than you found it. If you spot something ugly or against best practice while working on something else, fix it when the fix is simple, cheap and breaks nothing; otherwise mention it in your summary.
 - **Style consistency:** match the existing style of the codebase (naming, structure, formatting). If you know a better or more standard style, ask me before using it. If I approve, apply the new style from that point on.
 - **DRY (don't repeat yourself):** avoid duplicated logic; extract shared code into one place.
-- **KISS (keep it simple):** prefer the simpler solution, as long as it is still best practice and standard (R6 covers size).
+- **KISS (keep it simple):** prefer the simpler solution, as long as it is still best practice and standard (R7 covers size).
