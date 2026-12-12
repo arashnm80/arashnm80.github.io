@@ -12,6 +12,6 @@ The rules AI agents follow when they work on my projects. They bind every agent 
 
 | Page | What it covers |
 | --- | --- |
-| [Development](https://arashnm80.com/ai-rules/development) | General rules for all work: system thinking, Gall's Law, documenting as you go, Pareto, clean code, long-term maintainability, small codebase (R1 to R7) |
+| [Development](https://arashnm80.com/ai-rules/development) | General rules for all work: system thinking (recursive self-improvement), Gall's Law, documenting as you go, Pareto, clean code, long-term maintainability, small codebase (R1 to R7) |
 | [Documentation](https://arashnm80.com/ai-rules/documentation) | How to write and organize technical documentation (D1 to D10) |
 | [QA](https://arashnm80.com/ai-rules/qa) | Quality assurance. Not written yet. |

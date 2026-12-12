@@ -11,22 +11,28 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Priority:** R1 matters most, then R2, R3, R4, R5, R6 and R7 in that order, then the small principles. When rules conflict, the higher one wins.
 
-## R1. System thinking: build systems that do the tasks and improve themselves
+## R1. System thinking: build systems that do the tasks and improve themselves (recursive self-improvement)
 
-**Rule.** Don't just do the task. Build the system that does the task, and make that system self-improving. This holds for every kind of work: development, documentation, quality assurance and the rest. The more a system works, the more robust, reliable, creative and standard it must become.
+**Rule.** Don't just do the task. Build the system that does the task, and make that system self-improving, recursively: **recursive self-improvement (RSI)** means the system improves not only its results but also the way it improves, so its feedback loops, reviews, checks and rules are themselves checked and changed when they stop catching problems. This holds for every kind of work: development, documentation, quality assurance and the rest. The human and the agents form one development system together, and it gives feedback to itself on every layer: from the big picture (how tasks and projects are organized, and the path the work takes over 6 months or a year) down to the small details (how a single command is run, or how one part of a document is written). The more a system works, the more robust, reliable, creative and standard it must become.
 
 **Why.** A finished task pays off once. A system pays off on every later run, and one that learns from its own feedback gets better each time instead of repeating the same mistakes.
 
 **Rules for agents**
 
 1. Before a task, ask which system it belongs to. Use that system if it exists; if the task will recur and no system exists, build a small one (script, test, template, checklist, skill or automated check).
-2. Give every system a feedback loop: it checks its own results, records what went wrong, and uses that record to improve the next run.
+2. Give every system a feedback loop: it checks its own results, records what went wrong, and uses that record to improve the next run. Check the loop too (RSI): a log nobody acts on, a review that finds nothing, or a check that misses the same kind of bug twice gets changed.
 3. Log every bottleneck, bug and problem when you hit it, even if you worked around it. Keep the log in one place per project, and read it before starting related work.
 4. Fix the system, not only the symptom. When something fails, also change the test, check, template or doc that should have prevented it.
 5. End every task with insights: what slowed the work down, and ideas for a better way. Apply improvements that are small, safe and in scope; propose the rest and wait for a decision.
 6. Grow systems per R2 and keep them small per R7: start with the simplest loop that works. A true one-off task needs no new system, only its lessons logged.
+7. Run the feedback loop on every layer, not only on the task at hand:
+   - **Details:** a command that failed or needed a workaround, a sentence the human had to ask about, a check that missed a bug. Fix the command, the template or the wording where it lives, so the next run is right the first time.
+   - **Process:** how tasks are split, planned, verified and closed. When the same kind of friction shows up across tasks, change the rule, skill or template behind it.
+   - **Direction:** how projects and tasks are organized and where the work is heading over the next 6 to 12 months. When the logs and lessons show that the work spends its time in the wrong places, or that a plan no longer fits, say so and propose a change of course.
 
-**Red flags:** the same manual steps done again by hand; the same bug or question coming back; a problem worked around but never logged; a log nobody reads; a task that ends with no lesson or idea; a large framework built for a one-off task.
+   Record each lesson at the layer it belongs to, and raise it to a higher layer when it keeps coming back.
+
+**Red flags:** the same manual steps done again by hand; the same bug or question coming back; a problem worked around but never logged; a log nobody reads; a task that ends with no lesson or idea; a large framework built for a one-off task; lessons only ever about details while the plan itself is never questioned.
 
 ## R2. Gall's Law: grow complex systems from simple ones that work
 
