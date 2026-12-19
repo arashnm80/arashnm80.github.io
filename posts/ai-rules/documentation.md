@@ -38,7 +38,7 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 **Rules for agents**
 
 1. Copy the exact requirements (title, description, acceptance criteria, key comments) from the tracker once, into the requirements section of `doc.md`. Later sections link to that copy instead of repeating it. Still link to the issue.
-2. Start `doc.md` with a title (`<ISSUE-ID> — <title>`) and a link to the issue.
+2. Start `doc.md` with the task's title and a link to the issue. The folder name and the link already carry the issue ID.
 
 **Red flags:** "see the ticket" as the only explanation; requirements pasted into several places that now disagree.
 
