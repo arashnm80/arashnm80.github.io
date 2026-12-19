@@ -85,7 +85,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 ## R5. Clean code and human readability: write for people first
 
-**Rule.** Every file (code, docs, configs, commit messages) must follow clean code principles and be easy for a human to read, in clear natural language. AI readability comes for free; human readability does not, so protect that one. Clean code principles are a living baseline: today that means Robert C. Martin's *Clean Code*, and the baseline may change as the field and AI tools evolve.
+**Rule.** Every file (code, docs, configs, commit messages) must follow clean code principles and be easy for a human to read, in clear natural language. Clean code principles are a living baseline: today that means Robert C. Martin's *Clean Code*, and the baseline may change as the field and AI tools evolve.
 
 **Rules for agents**
 
@@ -142,6 +142,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 3. Turn repeated steps into one command that checks itself and prints little: build, test, deploy.
 4. Give each common change an example to copy and an automated check that catches mistakes, so quality does not depend on the model.
 5. Keep generated files and other noise out of git and out of what agents read.
+6. Keep the docs for people short and easy to read. For repetitive tasks, also give agents their own docs (skills, checklists, runbooks), as detailed as the task needs. These stay readable (R5) and link to facts instead of copying them.
 
 **Red flags:** an agent explores the repo to find where to start; a small change needs large files read or produces a big diff; each session writes the same helper script again; only a strong model can change it without breaking something.
 
