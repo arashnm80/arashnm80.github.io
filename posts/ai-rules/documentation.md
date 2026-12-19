@@ -74,7 +74,7 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 
 **Rules for agents**
 
-1. Commit the code first. Then add a commit table to `doc.md` (repository and branch, short and full hash, message, files), and commit the docs once.
+1. Commit the code first. Then record each commit in `doc.md` (repository, short hash, message, and the branch when it isn't the main one), and commit the docs once.
 2. Stage only files that belong to the task.
 3. In the same task, update every doc the change affects: living pages, API specs, setup guides.
 4. Write docs commit messages as `docs: <verb> <what>`.
