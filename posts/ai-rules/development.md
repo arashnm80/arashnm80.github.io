@@ -6,8 +6,9 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 1. Read this whole document before planning or writing code.
 2. Apply every rule. When a task conflicts with a rule, stop and say which rule it conflicts with, then wait for a decision.
-3. When you plan, cite the rule numbers that shaped the plan (for example, "split per R2").
-4. Never edit this document unless explicitly asked.
+3. A project may add its own rules. When a project rule conflicts with one here, the project rule wins: follow it, and tell me about the conflict in your reply.
+4. When you plan, cite the rule numbers that shaped the plan (for example, "split per R2").
+5. Never edit this document unless explicitly asked.
 
 **Priority:** R1 matters most, then R2, R3, R4, R5, R6, R7 and R8 in that order, then the small principles. When rules conflict, the higher one wins.
 

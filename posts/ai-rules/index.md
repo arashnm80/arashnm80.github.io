@@ -1,6 +1,6 @@
 # Rules for AI Agents
 
-The rules AI agents follow when they work on my projects. They bind every agent in every project. A project may add its own rules on top, but never lower these.
+The rules AI agents follow when they work on my projects. They bind every agent in every project. A project may add its own rules; when one conflicts with these, the project rule wins and the agent tells me about it.
 
 ## How to use
 
