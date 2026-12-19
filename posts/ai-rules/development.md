@@ -52,17 +52,18 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 ## R3. Document as you go: keep every task resumable
 
-**Rule.** Agent work gets interrupted all the time: laptop off, token limit, lost connection, a new idea, a change of direction. So agents document continuously, and any agent or model can resume from the notes alone, without me re-explaining anything.
+**Rule.** Agent work gets interrupted all the time: laptop off, token limit, lost connection, a new idea, a change of direction. So agents document continuously, and any agent or model can resume from the notes alone, without me re-explaining anything. The records also give insight: where work gets stuck and which processes repeat, so the systems for documenting, developing, debugging and designing can be improved (R1).
 
 **Rules for agents**
 
-1. Before starting a task, create one progress file for it in the project. With a docs home, it is the task's `doc.md` ([documentation](https://arashnm80.com/ai-rules/documentation) D2); otherwise `PROGRESS.md`. One file per task, not many.
+1. Before starting a task, create one progress file for it in the project (item 8 lists the exception). With a docs home, it is the task's `doc.md` ([documentation](https://arashnm80.com/ai-rules/documentation) D2); otherwise `PROGRESS.md`. One file per task, not many.
 2. It holds: the task as I gave it, a checklist (done, in progress, next), the files checked or changed, key decisions and why, open problems, and the next step.
 3. Update it after every completed step, not at the end. Write it so a fresh agent with no chat history can continue.
 4. Keep it right-sized: enough for a successor to resume, nothing more. No repetition, no play-by-play, no pasted code or logs (point to the file). Aim for one screen; fold finished items into one line each.
 5. When I change direction, record the change and why, and mark the replaced items as dropped.
 6. When resuming, read the progress file first, check it against the real files, then continue.
 7. Use the same standard for documenting code bases, tasks, issues and features. When one is finished, leave a short record: what was done, why, how to verify it, known limits.
+8. Questions, reviews, operations (restart, deploy, read a log) and small changes need no progress file, but still log their bottlenecks, lessons and repeats (R1.3). Create the file once the work has a design choice or several steps, or may outlive one chat.
 
 **Red flags:** no progress file; notes written only at the end; a successor would have to ask me what happened; a file nobody can read in a minute or two.
 

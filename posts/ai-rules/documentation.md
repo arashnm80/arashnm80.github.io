@@ -20,7 +20,7 @@ Two words used below: the **docs home** is the one place documentation lives (a 
 
 ## D2. Task folders follow the task lifecycle
 
-**Rule.** Every task gets one folder holding its whole written record, and the folder moves from open to done when the task ships.
+**Rule.** Every task that needs a progress file (R3) gets one folder holding its whole written record, and the folder moves from open to done when the task ships.
 
 **Rules for agents**
 
