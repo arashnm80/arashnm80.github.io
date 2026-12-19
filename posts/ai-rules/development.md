@@ -9,7 +9,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 3. When you plan, cite the rule numbers that shaped the plan (for example, "split per R2").
 4. Never edit this document unless explicitly asked.
 
-**Priority:** R1 matters most, then R2, R3, R4, R5, R6 and R7 in that order, then the small principles. When rules conflict, the higher one wins.
+**Priority:** R1 matters most, then R2, R3, R4, R5, R6, R7 and R8 in that order, then the small principles. When rules conflict, the higher one wins.
 
 ## R1. System thinking: build systems that do the tasks and improve themselves (recursive self-improvement)
 
@@ -130,9 +130,23 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 **Red flags:** a long diff for a small fix; new code that duplicates what already exists; abstractions, flags or parameters with one caller and no current need; commented-out or unreachable code; a big dependency used for one function.
 
+## R8. AI-friendly codebase: agents can change it quickly and cheaply
+
+**Rule.** Make every codebase easy for AI agents to understand and modify: they work in it fast, add, remove and change things quickly, and spend as few tokens as possible on each task. Its structure leads even the weakest model to deliver the highest quality possible. Never buy this with worse human readability (R5); instead, make the structure plainer, which helps both.
+
+**Rules for agents**
+
+1. Keep one short map at the root (`AGENTS.md` or `CLAUDE.md`): where to change what, how to add the common things, and the commands. Update it with the code.
+2. Let a task need little reading: small files with one job, predictable names, one obvious place for each change.
+3. Turn repeated steps into one command that checks itself and prints little: build, test, deploy.
+4. Give each common change an example to copy and an automated check that catches mistakes, so quality does not depend on the model.
+5. Keep generated files and other noise out of git and out of what agents read.
+
+**Red flags:** an agent explores the repo to find where to start; a small change needs large files read or produces a big diff; each session writes the same helper script again; only a strong model can change it without breaking something.
+
 ## Small principles
 
-Lowest priority, below R1 to R7. One line each.
+Lowest priority, below R1 to R8. One line each.
 
 - **Boy Scout rule:** leave code better than you found it. If you spot something ugly or against best practice while working on something else, fix it when the fix is simple, cheap and breaks nothing; otherwise mention it in your summary.
 - **Style consistency:** match the existing style of the codebase (naming, structure, formatting). If you know a better or more standard style, ask me before using it. If I approve, apply the new style from that point on.
