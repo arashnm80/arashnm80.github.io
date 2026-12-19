@@ -132,7 +132,7 @@ This is the single source of truth for how AI agents write code in my projects. 
 
 ## R8. AI-friendly codebase: agents can change it quickly and cheaply
 
-**Rule.** Make every codebase easy for AI agents to understand and modify: they work in it fast, add, remove and change things quickly, and spend as few tokens as possible on each task. Its structure leads even the weakest model to deliver the highest quality possible. Never buy this with worse human readability (R5); instead, make the structure plainer, which helps both.
+**Rule.** Make every codebase easy for AI agents to understand and modify: they work in it fast, add, remove and change things quickly, and spend as few tokens as possible on each task. Its structure leads even the weakest model to deliver the highest quality possible. This rule comes last: never give up standard structure, best practice, correctness or human readability to save tokens. When they conflict, R5, R6 and R7 win; instead, find a plainer structure that serves both.
 
 **Rules for agents**
 
